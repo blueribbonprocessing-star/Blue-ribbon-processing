@@ -1,0 +1,277 @@
+/* =============================================
+   Admin Mode — Inline Editing UI
+   ============================================= */
+
+/* Admin Toggle Button (always visible in bottom-right) */
+.admin-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100000;
+  background: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.admin-toggle-btn:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+.admin-toggle-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #3b82f6;
+}
+
+/* Admin Toolbar */
+.admin-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  background: #0f172a;
+  border-bottom: 2px solid #2563eb;
+  padding: 8px 16px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.admin-toolbar.visible {
+  display: flex;
+}
+
+.admin-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-right: 1px solid #334155;
+}
+.admin-toolbar-group:last-child {
+  border-right: none;
+}
+
+.admin-toolbar label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.admin-toolbar select,
+.admin-toolbar input[type="number"] {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.admin-toolbar select:focus,
+.admin-toolbar input[type="number"]:focus {
+  border-color: #3b82f6;
+}
+.admin-toolbar input[type="number"] {
+  width: 60px;
+}
+.admin-toolbar select {
+  max-width: 160px;
+}
+
+.admin-toolbar input[type="color"] {
+  width: 32px;
+  height: 28px;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 2px;
+  background: #1e293b;
+  cursor: pointer;
+}
+
+.admin-toolbar-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+.admin-toolbar-btn:hover {
+  background: #334155;
+}
+.admin-toolbar-btn.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.admin-toolbar-btn.save-btn {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #fff;
+  font-weight: 600;
+}
+.admin-toolbar-btn.save-btn:hover {
+  background: #15803d;
+}
+
+.admin-toolbar-btn.reset-btn {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #fff;
+}
+.admin-toolbar-btn.reset-btn:hover {
+  background: #b91c1c;
+}
+
+/* Editable element highlights in admin mode */
+body.admin-mode [data-admin-editable] {
+  outline: 2px dashed rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
+  cursor: text;
+  transition: outline-color 0.15s;
+  min-height: 1em;
+}
+body.admin-mode [data-admin-editable]:hover {
+  outline-color: rgba(59, 130, 246, 0.7);
+}
+body.admin-mode [data-admin-editable]:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Admin mode indicator */
+.admin-mode-badge {
+  position: fixed;
+  top: 52px;
+  right: 20px;
+  z-index: 99998;
+  background: #2563eb;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 0 0 6px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: none;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.admin-mode-badge.visible {
+  display: block;
+}
+
+/* Toast notification */
+.admin-toast {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 100001;
+  background: #16a34a;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Inter', system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.admin-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Shift page content down when toolbar is visible */
+body.admin-mode {
+  padding-top: 100px;
+}
+
+/* Text Editor Panel (inside toolbar) */
+.admin-text-panel {
+  width: 100%;
+  border-top: 1px solid #334155;
+  padding-top: 8px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-text-panel-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-text-panel-editor {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.admin-text-panel-editor textarea {
+  flex: 1;
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  min-height: 36px;
+}
+.admin-text-panel-editor textarea:focus {
+  border-color: #3b82f6;
+}
+.admin-text-panel-editor textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-toolbar-btn.apply-btn {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+  padding: 4px 16px;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+.admin-toolbar-btn.apply-btn:hover {
+  background: #1d4ed8;
+}
+.admin-toolbar-btn.apply-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
