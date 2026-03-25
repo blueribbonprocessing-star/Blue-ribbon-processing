@@ -1,0 +1,12 @@
+{
+  "name": "blue-ribbon-processing",
+  "version": "1.0.0",
+  "description": "Blue Ribbon Processing — Premium Meat Processing Website",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "stripe": "^14.0.0"
+  }
+}

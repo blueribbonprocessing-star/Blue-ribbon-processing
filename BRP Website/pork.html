@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pork Products — Blue Ribbon Processing</title>
+  <meta name="description" content="Shop premium pork cuts and bulk pork options from Blue Ribbon Processing in Watauga, TN. Bacon, chops, sausage, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 Free shipping on all orders over $150
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="Blue Ribbon Processing Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          Blue Ribbon Processing
+          <span>Watauga, TN</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="beef.html">Beef</a></li>
+        <li><a href="pork.html">Pork</a></li>
+        <li><a href="custom-processing.html">Custom Processing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn">
+          🛒 Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div style="height: 110px;"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <p class="section-label">Premium Quality</p>
+    <h1>Pork Products</h1>
+    <p>From crispy bacon to savory sausage — all our pork is custom processed right here in Watauga, TN.</p>
+  </div>
+
+  <!-- Individual Cuts -->
+  <section id="cuts">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Individual Cuts</p>
+        <h2>Fresh-Cut Pork</h2>
+        <p>Order the cuts you love most — perfect for any meal.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card"
+          data-product-id="bacon"
+          data-product-name="Bacon"
+          data-product-price="6.99">
+          <div class="product-card-image">🥓</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Bacon</div>
+            <div class="product-card-price">$6.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="boneless-pork-chops"
+          data-product-name="Boneless Pork Chops"
+          data-product-price="4.99">
+          <div class="product-card-image">🍖</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Boneless Pork Chops</div>
+            <div class="product-card-price">$4.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="shoulder-steak"
+          data-product-name="Shoulder Steak"
+          data-product-price="6.00">
+          <div class="product-card-image">🥩</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Shoulder Steak</div>
+            <div class="product-card-price">$6.00</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="boston-butt"
+          data-product-name="Boston Butt"
+          data-product-price="12.00">
+          <div class="product-card-image">🍖</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Boston Butt</div>
+            <div class="product-card-price">$12.00</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="maple-sausage"
+          data-product-name="Maple Sausage"
+          data-product-price="5.99">
+          <div class="product-card-image">🌭</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Maple Sausage</div>
+            <div class="product-card-price">$5.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="hot-sausage"
+          data-product-name="Hot Sausage"
+          data-product-price="3.99">
+          <div class="product-card-image">🌭</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Hot Sausage</div>
+            <div class="product-card-price">$3.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="mild-sausage"
+          data-product-name="Mild Sausage"
+          data-product-price="3.99">
+          <div class="product-card-image">🌭</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Mild Sausage</div>
+            <div class="product-card-price">$3.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk Section -->
+  <section class="section-alt" id="bulk">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Bulk Orders</p>
+        <h2>Whole &amp; Partial Pork</h2>
+        <p>Maximum value, maximum flavor. Stock your freezer with our bulk pork options.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card bulk"
+          data-product-id="whole-pork"
+          data-product-name="Whole Pork (200 lbs)"
+          data-product-price="600.00">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Whole Pork</div>
+            <div class="product-card-weight">~200 lbs</div>
+            <div class="product-card-price">$600.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('whole-pork','Whole Pork (200 lbs)',600,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="half-pork"
+          data-product-name="Half Pork (100 lbs)"
+          data-product-price="350.00">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Half Pork</div>
+            <div class="product-card-weight">~100 lbs</div>
+            <div class="product-card-price">$350.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('half-pork','Half Pork (100 lbs)',350,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="quarter-pork"
+          data-product-name="Quarter Pork (50 lbs)"
+          data-product-price="175.00">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Quarter Pork</div>
+            <div class="product-card-weight">~50 lbs</div>
+            <div class="product-card-price">$175.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('quarter-pork','Quarter Pork (50 lbs)',175,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="eighth-pork"
+          data-product-name="Eighth Pork (25 lbs)"
+          data-product-price="90.00">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Eighth Pork</div>
+            <div class="product-card-weight">~25 lbs</div>
+            <div class="product-card-price">$90.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('eighth-pork','Eighth Pork (25 lbs)',90,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Blue Ribbon Processing" onerror="this.style.display='none'">
+          Blue Ribbon Processing
+        </div>
+        <p>Premium custom-processed beef and pork from Watauga, Tennessee.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/blueribbonprocessingtn" class="social-link" target="_blank" rel="noopener">📷</a>
+          <a href="https://www.facebook.com/blueribbonprocessing" class="social-link" target="_blank" rel="noopener">👍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="beef.html">Beef Cuts</a></li>
+          <li><a href="beef.html#bulk">Bulk Beef</a></li>
+          <li><a href="pork.html">Pork Cuts</a></li>
+          <li><a href="pork.html#bulk">Bulk Pork</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="custom-processing.html">Custom Processing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>135 Cripple Creek Loop<br>Watauga, TN 37694</p>
+        <p><a href="tel:4236763005">(423) 676-3005</a></p>
+        <p style="margin-top:12px">Tue–Sat: 10am–5pm<br>Sun–Mon: Closed</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Blue Ribbon Processing. All rights reserved.</span>
+      <span>(423) 676-3005</span>
+    </div>
+  </footer>
+
+  <script src="assets/cart.js"></script>
+</body>
+</html>

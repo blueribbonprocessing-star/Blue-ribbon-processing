@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Blue Ribbon Processing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <!-- Stripe.js for checkout redirect -->
+  <script src="https://js.stripe.com/v3/" async></script>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 Free shipping on all orders over $150
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="Blue Ribbon Processing Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          Blue Ribbon Processing
+          <span>Watauga, TN</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="beef.html">Beef</a></li>
+        <li><a href="pork.html">Pork</a></li>
+        <li><a href="custom-processing.html">Custom Processing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn">
+          🛒 Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div style="height: 110px;"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Your Cart</h1>
+    <p>Review your items and proceed to secure checkout.</p>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <!-- Empty State -->
+      <div id="cart-empty" class="cart-empty" style="display:none;">
+        <div class="cart-empty-icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p style="margin:12px 0 28px;">Looks like you haven't added anything yet. Browse our premium beef and pork selection.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="beef.html" class="btn btn-primary">Shop Beef</a>
+          <a href="pork.html" class="btn btn-outline">Shop Pork</a>
+        </div>
+      </div>
+
+      <!-- Cart Content -->
+      <div class="two-col" id="cart-table" style="display:none;">
+
+        <!-- Items Table -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <h2 style="font-size:1.25rem;">Order Items</h2>
+            <button onclick="if(confirm('Clear your entire cart?')){clearCart();renderCartPage();}"
+              style="background:none;border:none;color:var(--text-light);font-size:0.85rem;cursor:pointer;text-decoration:underline;">
+              Clear Cart
+            </button>
+          </div>
+
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-items-container">
+              <!-- Populated by cart.js -->
+            </tbody>
+          </table>
+
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="beef.html" class="btn btn-outline btn-sm">+ Add Beef</a>
+            <a href="pork.html" class="btn btn-outline btn-sm">+ Add Pork</a>
+          </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="cart-summary" id="cart-summary" style="display:none;">
+          <h3 style="margin-bottom:20px;">Order Summary</h3>
+
+          <!-- Free shipping progress -->
+          <div class="free-shipping-bar">
+            <p id="shipping-msg" style="font-size:0.88rem;font-weight:600;color:var(--blue-dark);">Loading...</p>
+            <div class="free-shipping-progress">
+              <div class="free-shipping-progress-fill" id="shipping-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="summary-shipping" class="summary-shipping-value">Calculated at checkout</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Estimated Total</span>
+            <span id="summary-total">$0.00</span>
+          </div>
+
+          <p class="shipping-note">Taxes calculated at checkout. Shipping calculated based on delivery location.</p>
+
+          <div class="divider"></div>
+
+          <button id="checkout-btn" class="btn btn-primary btn-full" style="font-size:1rem;padding:16px;">
+            Proceed to Checkout 🔒
+          </button>
+
+          <div style="text-align:center;margin-top:14px;">
+            <p style="font-size:0.78rem;color:var(--text-light);">
+              🔒 Secured by Stripe &bull; SSL encrypted
+            </p>
+          </div>
+
+          <!-- Accepted payment icons -->
+          <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap;">
+            <span style="background:var(--blue-section);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:0.75rem;color:var(--text-mid);font-weight:600;">VISA</span>
+            <span style="background:var(--blue-section);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:0.75rem;color:var(--text-mid);font-weight:600;">Mastercard</span>
+            <span style="background:var(--blue-section);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:0.75rem;color:var(--text-mid);font-weight:600;">AMEX</span>
+            <span style="background:var(--blue-section);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:0.75rem;color:var(--text-mid);font-weight:600;">Discover</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Blue Ribbon Processing" onerror="this.style.display='none'">
+          Blue Ribbon Processing
+        </div>
+        <p>Premium custom-processed beef and pork from Watauga, Tennessee.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/blueribbonprocessingtn" class="social-link" target="_blank" rel="noopener">📷</a>
+          <a href="https://www.facebook.com/blueribbonprocessing" class="social-link" target="_blank" rel="noopener">👍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="beef.html">Beef Cuts</a></li>
+          <li><a href="pork.html">Pork Cuts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="custom-processing.html">Custom Processing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>135 Cripple Creek Loop<br>Watauga, TN 37694</p>
+        <p><a href="tel:4236763005">(423) 676-3005</a></p>
+        <p style="margin-top:12px">Tue–Sat: 10am–5pm<br>Sun–Mon: Closed</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Blue Ribbon Processing. All rights reserved.</span>
+      <span>(423) 676-3005</span>
+    </div>
+  </footer>
+
+  <script src="assets/cart.js"></script>
+</body>
+</html>

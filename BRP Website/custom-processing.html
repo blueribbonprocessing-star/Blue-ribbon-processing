@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Processing — Blue Ribbon Processing</title>
+  <meta name="description" content="Bring your own animal to Blue Ribbon Processing in Watauga, TN for professional custom processing. Beef, pork, deer, lamb, and goat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Questions about scheduling? Call us at <a href="tel:4236763005">(423) 676-3005</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="Blue Ribbon Processing Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          Blue Ribbon Processing
+          <span>Watauga, TN</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="beef.html">Beef</a></li>
+        <li><a href="pork.html">Pork</a></li>
+        <li><a href="custom-processing.html" class="active">Custom Processing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn">
+          🛒 Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div style="height: 110px;"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <p class="section-label">Customer-Owned Animal Service</p>
+    <h1>Custom Processing</h1>
+    <p>You raise it. We process it. Bring your own animal to our facility and we'll handle everything from start to finish with the same care and craftsmanship we put into every animal we process.</p>
+  </div>
+
+  <!-- How It Works -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">The Process</p>
+        <h2>How Custom Processing Works</h2>
+        <p>Custom processing is designed for customers who have raised or harvested their own animal and need professional processing services. You bring the animal to us, and we take care of the rest — slaughter, butchering, and packaging to your specifications.</p>
+      </div>
+
+      <div class="values-grid" style="margin-top: 40px;">
+
+        <div class="value-card">
+          <div class="value-icon">📞</div>
+          <h3>1. Schedule a Drop-Off</h3>
+          <p>Contact us in advance to schedule your drop-off date. We'll confirm availability and provide any specific instructions for your animal type.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">🚛</div>
+          <h3>2. Bring Your Animal</h3>
+          <p>Bring your live or field-dressed animal to our facility during scheduled hours. Our team will walk you through the intake process.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">🔪</div>
+          <h3>3. We Process It</h3>
+          <p>Our experienced butchers process your animal with the same care and expertise we give every cut. We offer standard packaging or can accommodate custom cut preferences.</p>
+        </div>
+
+        <div class="value-card">
+          <div class="value-icon">📦</div>
+          <h3>4. Pick Up Your Meat</h3>
+          <p>Once processing is complete, your meat is vacuum-sealed, labeled, and ready for pickup. We'll notify you when your order is ready.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Rates Section -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Pricing</p>
+        <h2>Processing Rates</h2>
+        <p>Our rates are straightforward — no hidden fees. Pricing is based on the live or hanging weight of your animal, or a flat rate for smaller game.</p>
+      </div>
+
+      <div class="products-grid" style="max-width: 900px; margin: 40px auto 0;">
+
+        <!-- Beef -->
+        <div class="product-card" style="text-align: center;">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Beef</div>
+            <div class="product-card-price">$0.75 / lb</div>
+            <p style="font-size: 0.88rem; color: var(--text-light); margin-top: 6px;">Priced per pound of hanging weight</p>
+          </div>
+        </div>
+
+        <!-- Pork -->
+        <div class="product-card" style="text-align: center;">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Pork</div>
+            <div class="product-card-price">$0.85 / lb</div>
+            <p style="font-size: 0.88rem; color: var(--text-light); margin-top: 6px;">Priced per pound of hanging weight</p>
+          </div>
+        </div>
+
+        <!-- Deer / Lamb / Goat -->
+        <div class="product-card" style="text-align: center;">
+          <div class="product-card-image">🦌</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Deer, Lamb &amp; Goat</div>
+            <div class="product-card-price">$135 / animal</div>
+            <p style="font-size: 0.88rem; color: var(--text-light); margin-top: 6px;">Flat rate per animal</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-32">
+        <p style="color: var(--text-light); font-size: 0.9rem;">Have questions about pricing or special requests? <a href="contact.html" style="color: var(--blue-dark); font-weight: 600;">Contact us</a> and we're happy to discuss your needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <div class="mission-banner">
+    <div class="container">
+      <h2>Ready to Schedule?</h2>
+      <p>Give us a call or send a message to book your custom processing appointment. We'll confirm availability and answer any questions you have.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 8px;">
+        <a href="tel:4236763005" class="btn btn-gold">(423) 676-3005</a>
+        <a href="contact.html" class="btn" style="background: rgba(255,255,255,0.15); color: #fff; border: 2px solid rgba(255,255,255,0.4);">Send a Message</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Blue Ribbon Processing" onerror="this.style.display='none'">
+          Blue Ribbon Processing
+        </div>
+        <p>Premium custom-processed beef and pork from Watauga, Tennessee. Head-to-tail, zero-waste processing with care and respect.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/blueribbonprocessingtn" class="social-link" target="_blank" rel="noopener" title="Instagram">📷</a>
+          <a href="https://www.facebook.com/blueribbonprocessing" class="social-link" target="_blank" rel="noopener" title="Facebook">👍</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="beef.html">Beef Cuts</a></li>
+          <li><a href="beef.html#bulk">Bulk Beef</a></li>
+          <li><a href="pork.html">Pork Cuts</a></li>
+          <li><a href="pork.html#bulk">Bulk Pork</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="custom-processing.html">Custom Processing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>135 Cripple Creek Loop<br>Watauga, TN 37694</p>
+        <p><a href="tel:4236763005">(423) 676-3005</a></p>
+        <p style="margin-top:12px"><strong style="color:rgba(255,255,255,0.7)">Hours:</strong><br>
+          Tue–Sat: 10am–5pm<br>
+          Sun–Mon: Closed
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Blue Ribbon Processing. All rights reserved.</span>
+      <span>135 Cripple Creek Loop, Watauga, TN 37694 &bull; (423) 676-3005</span>
+    </div>
+  </footer>
+
+  <script src="assets/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue Ribbon Processing — Premium Local Meats | Watauga, TN</title>
+  <meta name="description" content="Blue Ribbon Processing offers premium custom-processed beef and pork in Watauga, TN. Shop individual cuts or bulk orders. Free shipping on $150+.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 Free shipping on all orders over $150 &mdash; <a href="beef.html">Shop Now</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="Blue Ribbon Processing Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          Blue Ribbon Processing
+          <span>Watauga, TN</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="beef.html">Beef</a></li>
+        <li><a href="pork.html">Pork</a></li>
+        <li><a href="custom-processing.html">Custom Processing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn">
+          🛒 Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page content offset for fixed nav + announcement bar -->
+  <div style="height: 110px;"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Locally Raised &amp; Processed in Watauga, TN</div>
+        <h1>Ready to Experience<br><em>the Best?</em></h1>
+        <p>Premium custom-processed beef and pork. From our farm to your table — we respect every animal with our head-to-tail, zero-waste philosophy.</p>
+        <div class="hero-actions">
+          <a href="beef.html" class="btn btn-primary">Shop Beef</a>
+          <a href="pork.html" class="btn btn-outline">Shop Pork</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image-card">
+          <div class="hero-icon">🥩</div>
+          <h3>Farm-Fresh Quality</h3>
+          <p>Every cut is processed with care and expertise you can taste.</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Zero Waste</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">Local</span>
+              <span class="stat-label">Watauga, TN</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">Custom</span>
+              <span class="stat-label">Processing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Strip -->
+  <div class="features-strip">
+    <div class="features-grid container">
+      <div class="feature-item">
+        <span class="feature-icon">🚚</span>
+        <div class="feature-text">
+          <strong>Free Shipping</strong>
+          <span>On orders over $150</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🌿</span>
+        <div class="feature-text">
+          <strong>Zero Waste Policy</strong>
+          <span>Head-to-tail processing</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🏡</span>
+        <div class="feature-text">
+          <strong>Local &amp; Fresh</strong>
+          <span>Watauga, Tennessee</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔒</span>
+        <div class="feature-text">
+          <strong>Secure Checkout</strong>
+          <span>Powered by Stripe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Products</p>
+        <h2>Customer Favorites</h2>
+        <p>Hand-selected cuts our customers love most. Browse our full selection of beef and pork.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Ribeye -->
+        <div class="product-card"
+          data-product-id="ribeye-steak"
+          data-product-name="Ribeye Steak"
+          data-product-price="13.99">
+          <div class="product-card-image">🥩</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Ribeye Steak</div>
+            <div class="product-card-price">$13.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown();this.nextElementSibling.dispatchEvent(new Event('change'))">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp();this.previousElementSibling.dispatchEvent(new Event('change'))">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Ground Beef -->
+        <div class="product-card"
+          data-product-id="ground-beef-10lb"
+          data-product-name="Ground Beef (10 lbs)"
+          data-product-price="5.99">
+          <div class="product-card-image">🍔</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Ground Beef</div>
+            <div class="product-card-weight">10 lbs</div>
+            <div class="product-card-price">$5.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown();this.nextElementSibling.dispatchEvent(new Event('change'))">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp();this.previousElementSibling.dispatchEvent(new Event('change'))">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Bacon -->
+        <div class="product-card"
+          data-product-id="bacon"
+          data-product-name="Bacon"
+          data-product-price="6.99">
+          <div class="product-card-image">🥓</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Bacon</div>
+            <div class="product-card-price">$6.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown();this.nextElementSibling.dispatchEvent(new Event('change'))">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp();this.previousElementSibling.dispatchEvent(new Event('change'))">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <!-- Burger Patties -->
+        <div class="product-card"
+          data-product-id="burger-patties"
+          data-product-name="Burger Patties"
+          data-product-price="9.00">
+          <div class="product-card-image">🍔</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Burger Patties</div>
+            <div class="product-card-price">$9.00</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown();this.nextElementSibling.dispatchEvent(new Event('change'))">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp();this.previousElementSibling.dispatchEvent(new Event('change'))">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-32">
+        <a href="beef.html" class="btn btn-outline" style="margin-right:12px">View All Beef</a>
+        <a href="pork.html" class="btn btn-outline">View All Pork</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Banner -->
+  <div class="mission-banner">
+    <div class="container">
+      <h2>Our Commitment to Quality</h2>
+      <p>All efforts are given to respect the animals. We employ a head-to-tail zero-waste policy, ensuring nothing goes to waste and every animal is honored from farm to table.</p>
+      <a href="about.html" class="btn btn-gold">Learn More About Us</a>
+    </div>
+  </div>
+
+  <!-- Bulk Buying Section -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Bulk Savings</p>
+        <h2>Buy in Bulk &amp; Save</h2>
+        <p>Feed your family for months with our whole, half, quarter, and eighth options. Best value for the serious meat buyer.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card bulk"
+          data-product-id="half-beef"
+          data-product-name="1/2 Beef (200 lbs)"
+          data-product-price="1300.00">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">1/2 Beef</div>
+            <div class="product-card-weight">200 lbs</div>
+            <div class="product-card-price">$1,300.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn btn-full" style="flex:none;width:100%"
+              onclick="addToCart('half-beef','1/2 Beef (200 lbs)',1300.00,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="quarter-beef"
+          data-product-name="1/4 Beef (100 lbs)"
+          data-product-price="700.00">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">1/4 Beef</div>
+            <div class="product-card-weight">100 lbs</div>
+            <div class="product-card-price">$700.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn btn-full" style="flex:none;width:100%"
+              onclick="addToCart('quarter-beef','1/4 Beef (100 lbs)',700.00,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="half-pork"
+          data-product-name="Half Pork (100 lbs)"
+          data-product-price="350.00">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Half Pork</div>
+            <div class="product-card-weight">100 lbs</div>
+            <div class="product-card-price">$350.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn btn-full" style="flex:none;width:100%"
+              onclick="addToCart('half-pork','Half Pork (100 lbs)',350.00,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="quarter-pork"
+          data-product-name="Quarter Pork (50 lbs)"
+          data-product-price="175.00">
+          <div class="product-card-image">🐷</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Quarter Pork</div>
+            <div class="product-card-weight">50 lbs</div>
+            <div class="product-card-price">$175.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn btn-full" style="flex:none;width:100%"
+              onclick="addToCart('quarter-pork','Quarter Pork (50 lbs)',175.00,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-24">
+        <p style="color:var(--text-light);font-size:0.9rem;">Need a custom order? <a href="contact.html" style="color:var(--blue-dark);font-weight:600;">Contact us</a> and we'll work something out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <p class="section-label">Stay Updated</p>
+      <h2>Sign Up for Sales &amp; Promotions</h2>
+      <p>Be the first to know about special deals, new cuts, and seasonal availability.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Blue Ribbon Processing" onerror="this.style.display='none'">
+          Blue Ribbon Processing
+        </div>
+        <p>Premium custom-processed beef and pork from Watauga, Tennessee. Head-to-tail, zero-waste processing with care and respect.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/blueribbonprocessingtn" class="social-link" target="_blank" rel="noopener" title="Instagram">📷</a>
+          <a href="https://www.facebook.com/blueribbonprocessing" class="social-link" target="_blank" rel="noopener" title="Facebook">👍</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="beef.html">Beef Cuts</a></li>
+          <li><a href="beef.html#bulk">Bulk Beef</a></li>
+          <li><a href="pork.html">Pork Cuts</a></li>
+          <li><a href="pork.html#bulk">Bulk Pork</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="custom-processing.html">Custom Processing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>135 Cripple Creek Loop<br>Watauga, TN 37694</p>
+        <p><a href="tel:4236763005">(423) 676-3005</a></p>
+        <p style="margin-top:12px"><strong style="color:rgba(255,255,255,0.7)">Hours:</strong><br>
+          Tue–Sat: 10am–5pm<br>
+          Sun–Mon: Closed
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Blue Ribbon Processing. All rights reserved.</span>
+      <span>135 Cripple Creek Loop, Watauga, TN 37694 &bull; (423) 676-3005</span>
+    </div>
+  </footer>
+
+  <script src="assets/cart.js"></script>
+  <script>
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✓ Subscribed!';
+      btn.disabled = true;
+      setTimeout(() => { btn.textContent = 'Subscribe'; btn.disabled = false; e.target.reset(); }, 3000);
+    }
+  </script>
+</body>
+</html>

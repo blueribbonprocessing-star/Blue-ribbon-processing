@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beef Products — Blue Ribbon Processing</title>
+  <meta name="description" content="Shop premium beef cuts and bulk beef options from Blue Ribbon Processing in Watauga, TN. Ribeye, sirloin, ground beef, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 Free shipping on all orders over $150
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo.png" alt="Blue Ribbon Processing Logo" onerror="this.style.display='none'">
+        <div class="nav-logo-text">
+          Blue Ribbon Processing
+          <span>Watauga, TN</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="beef.html">Beef</a></li>
+        <li><a href="pork.html">Pork</a></li>
+        <li><a href="custom-processing.html">Custom Processing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn">
+          🛒 Cart
+          <span class="cart-count hidden">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div style="height: 110px;"></div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <p class="section-label">Premium Quality</p>
+    <h1>Beef Products</h1>
+    <p>Hand-selected cuts, custom processed with care. All beef is locally sourced and processed right here in Watauga, TN.</p>
+  </div>
+
+  <!-- Individual Cuts -->
+  <section id="cuts">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Individual Cuts</p>
+        <h2>Fresh-Cut Beef</h2>
+        <p>Order by the cut — perfect for everyday meals or special occasions.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card"
+          data-product-id="ribeye-steak"
+          data-product-name="Ribeye Steak"
+          data-product-price="13.99">
+          <div class="product-card-image">🥩</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Ribeye Steak</div>
+            <div class="product-card-price">$13.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="sirloin-steak"
+          data-product-name="Sirloin Steak"
+          data-product-price="9.99">
+          <div class="product-card-image">🥩</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Sirloin Steak</div>
+            <div class="product-card-price">$9.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="picanha"
+          data-product-name="Picanha"
+          data-product-price="9.99">
+          <div class="product-card-image">🥩</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Picanha</div>
+            <div class="product-card-price">$9.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="stew-meat"
+          data-product-name="Stew Meat"
+          data-product-price="7.99">
+          <div class="product-card-image">🍲</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Stew Meat</div>
+            <div class="product-card-price">$7.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="fajita-strips"
+          data-product-name="Fajita Strips"
+          data-product-price="7.99">
+          <div class="product-card-image">🌮</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Fajita Strips</div>
+            <div class="product-card-price">$7.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="chuck-roast"
+          data-product-name="Chuck Roast"
+          data-product-price="18.00">
+          <div class="product-card-image">🍖</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Chuck Roast</div>
+            <div class="product-card-price">$18.00</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="burger-patties"
+          data-product-name="Burger Patties"
+          data-product-price="9.00">
+          <div class="product-card-image">🍔</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Burger Patties</div>
+            <div class="product-card-price">$9.00</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card"
+          data-product-id="ground-beef-10lb"
+          data-product-name="Ground Beef (10 lbs)"
+          data-product-price="5.99">
+          <div class="product-card-image">🍔</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Ground Beef</div>
+            <div class="product-card-weight">10 lbs</div>
+            <div class="product-card-price">$5.99</div>
+          </div>
+          <div class="product-card-footer">
+            <div class="qty-control">
+              <button onclick="this.nextElementSibling.stepDown()">−</button>
+              <input type="number" min="1" value="1" class="qty-input">
+              <button onclick="this.previousElementSibling.stepUp()">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="handleAddToCart(this)">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk Section -->
+  <section class="section-alt" id="bulk">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Bulk Orders</p>
+        <h2>Whole &amp; Partial Beef</h2>
+        <p>Stock your freezer and save big. Contact us to discuss availability and scheduling for bulk orders.</p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card bulk"
+          data-product-id="whole-beef"
+          data-product-name="Whole Beef (400 lbs)"
+          data-product-price="2600.00">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">Whole Beef</div>
+            <div class="product-card-weight">~400 lbs</div>
+            <div class="product-card-price">$2,600.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('whole-beef','Whole Beef (400 lbs)',2600,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="half-beef"
+          data-product-name="1/2 Beef (200 lbs)"
+          data-product-price="1300.00">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">1/2 Beef</div>
+            <div class="product-card-weight">~200 lbs</div>
+            <div class="product-card-price">$1,300.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('half-beef','1/2 Beef (200 lbs)',1300,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="quarter-beef"
+          data-product-name="1/4 Beef (100 lbs)"
+          data-product-price="700.00">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">1/4 Beef</div>
+            <div class="product-card-weight">~100 lbs</div>
+            <div class="product-card-price">$700.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('quarter-beef','1/4 Beef (100 lbs)',700,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="product-card bulk"
+          data-product-id="eighth-beef"
+          data-product-name="1/8 Beef (50 lbs)"
+          data-product-price="350.00">
+          <div class="product-card-image">🐄</div>
+          <div class="product-card-body">
+            <div class="product-card-name">1/8 Beef</div>
+            <div class="product-card-weight">~50 lbs</div>
+            <div class="product-card-price">$350.00</div>
+          </div>
+          <div class="product-card-footer">
+            <button class="add-to-cart-btn" style="flex:1"
+              onclick="addToCart('eighth-beef','1/8 Beef (50 lbs)',350,1);this.textContent='✓ Added!';this.classList.add('added');setTimeout(()=>{this.textContent='Add to Cart';this.classList.remove('added')},1600)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-24">
+        <p style="color:var(--text-mid);font-size:0.95rem;">Questions about bulk orders? <a href="contact.html" style="color:var(--blue-dark);font-weight:600;">Contact us directly</a> — we're happy to help.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="assets/logo.png" alt="Blue Ribbon Processing" onerror="this.style.display='none'">
+          Blue Ribbon Processing
+        </div>
+        <p>Premium custom-processed beef and pork from Watauga, Tennessee. Head-to-tail, zero-waste processing with care and respect.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/blueribbonprocessingtn" class="social-link" target="_blank" rel="noopener">📷</a>
+          <a href="https://www.facebook.com/blueribbonprocessing" class="social-link" target="_blank" rel="noopener">👍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="beef.html">Beef Cuts</a></li>
+          <li><a href="beef.html#bulk">Bulk Beef</a></li>
+          <li><a href="pork.html">Pork Cuts</a></li>
+          <li><a href="pork.html#bulk">Bulk Pork</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="custom-processing.html">Custom Processing</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <p>135 Cripple Creek Loop<br>Watauga, TN 37694</p>
+        <p><a href="tel:4236763005">(423) 676-3005</a></p>
+        <p style="margin-top:12px">Tue–Sat: 10am–5pm<br>Sun–Mon: Closed</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Blue Ribbon Processing. All rights reserved.</span>
+      <span>(423) 676-3005</span>
+    </div>
+  </footer>
+
+  <script src="assets/cart.js"></script>
+</body>
+</html>
